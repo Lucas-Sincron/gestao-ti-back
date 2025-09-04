@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsOptional, IsIn, IsInt, Min } from 'class-validator';
+import { IsString, IsOptional, IsIn, IsInt, Min, IsBoolean } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export const ITEM_TYPES = ['KANBAN_ITEM', 'STORY', 'TASK'] as const;
@@ -45,4 +45,22 @@ export class CreateItemDto {
     @IsOptional()
     @IsInt()
     estimateHours?: number;
+
+    @ApiProperty({ required: false, description: 'Se true, o item aparece no backlog' })
+    @IsOptional()
+    @Type(() => Boolean)
+    @IsBoolean()
+    isInBacklog?: boolean = true;
+
+    @ApiProperty({ required: false, description: 'Se true, o item aparece no Kanban' })
+    @IsOptional()
+    @Type(() => Boolean)
+    @IsBoolean()
+    isInKanban?: boolean = false;
+
+    @ApiProperty({ required: false, description: 'Se true, item está aberto e deve ser retornado' })
+    @IsOptional()
+    @Type(() => Boolean)
+    @IsBoolean()
+    isOpen?: boolean = true;
 }

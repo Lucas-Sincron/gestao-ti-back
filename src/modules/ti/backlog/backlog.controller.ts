@@ -5,6 +5,8 @@ import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { BacklogService } from './backlog.service';
 import { CreateBacklogDto } from './dto/create-backlog.dto';
 import { CreateItemDto } from './dto/create-item.dto';
+import { CreateStepDto } from './dto/create-step.dto';
+import { UpdateStepDto } from './dto/update-step.dto';
 import { UpdateItemDto } from './dto/update-item.dto';
 import { CreateSprintDto } from './dto/create-sprint.dto';
 
@@ -21,7 +23,7 @@ export class BacklogController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Get backlog with items' })
+  @ApiOperation({ summary: 'Get backlog with items and sprints' })
   async getBacklog(@Param('id', ParseIntPipe) id: number) {
     return this.service.getBacklog(id);
   }
@@ -34,7 +36,7 @@ export class BacklogController {
   }
 
   @Get('items/:id')
-  @ApiOperation({ summary: 'Get item with relations (backlog/sprint)' })
+  @ApiOperation({ summary: 'Get item with relations (backlog/sprint/steps)' })
   async getItem(@Param('id', ParseIntPipe) id: number) {
     return this.service.getItem(id);
   }
@@ -53,9 +55,41 @@ export class BacklogController {
     return;
   }
 
+  // steps endpoints
+  @Post('items/:id/steps')
+  @ApiOperation({ summary: 'Create a step for an item' })
+  async createStep(@Param('id', ParseIntPipe) id: number, @Body() dto: CreateStepDto) {
+    return this.service.createStep(id, dto);
+  }
+
+  @Get('items/:id/steps')
+  @ApiOperation({ summary: 'List steps for item' })
+  async getItemSteps(@Param('id', ParseIntPipe) id: number) {
+    return this.service.getItemSteps(id);
+  }
+
+  @Put('items/:id/steps/:stepId')
+  @ApiOperation({ summary: 'Update a step' })
+  async updateStep(
+    @Param('id', ParseIntPipe) id: number,
+    @Param('stepId', ParseIntPipe) stepId: number,
+    @Body() dto: UpdateStepDto
+  ) {
+    return this.service.updateStep(id, stepId, dto);
+  }
+
+  @Delete('items/:id/steps/:stepId')
+  @ApiOperation({ summary: 'Delete a step' })
+  async deleteStep(
+    @Param('id', ParseIntPipe) id: number,
+    @Param('stepId', ParseIntPipe) stepId: number
+  ) {
+    return this.service.deleteStep(id, stepId);
+  }
+
   // sprint endpoints
   @Post('sprints')
-  @ApiOperation({ summary: 'Create sprint (28 days). Body: { name, startDate }' })
+  @ApiOperation({ summary: 'Create sprint (28 days). Body: { name, startDate, backlogId, isActive? }' })
   async createSprint(@Body() body: CreateSprintDto) {
     return this.service.createSprint(body);
   }
@@ -64,5 +98,19 @@ export class BacklogController {
   @ApiOperation({ summary: 'Get sprint + items' })
   async getSprintItems(@Param('id', ParseIntPipe) id: number) {
     return this.service.getSprintItems(id);
+  }
+
+  // listar todas sprints de um backlog (meta)
+  @Get(':id/sprints')
+  @ApiOperation({ summary: 'List all sprints (meta) for a backlog' })
+  async listBacklogSprints(@Param('id', ParseIntPipe) id: number) {
+    return this.service.listBacklogSprints(id);
+  }
+
+  // Ativar sprint (desativa as outras do mesmo backlog)
+  @Put('sprints/:id/activate')
+  @ApiOperation({ summary: 'Activate a sprint (deactivate others of the same backlog)' })
+  async activateSprint(@Param('id', ParseIntPipe) id: number) {
+    return this.service.setActiveSprint(id);
   }
 }
