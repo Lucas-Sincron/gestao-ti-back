@@ -4,9 +4,18 @@ import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BacklogModule } from './modules/ti/backlog/backlog.module';
+import { ProjectModule } from './modules/projects/projects/projects.module';
+import { ClientsModule } from './modules/projects/clients/clients.module';
+import { EventEmitterModule } from '@nestjs/event-emitter';
+import { UsersModule } from './modules/auth/user/user.module';
+import { PermissionsModule } from './modules/auth/permissions/permissions.module';
+import { RolesModule } from './modules/auth/roles/roles.module';
+import { AuthModule } from './modules/auth/auth/auth.module';
+import { SeedModule } from './seed/seed.module';
 
 @Module({
   imports: [
+    EventEmitterModule.forRoot(),
     ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env' }),
     TypeOrmModule.forRoot({
       type: 'mysql',
@@ -20,7 +29,14 @@ import { BacklogModule } from './modules/ti/backlog/backlog.module';
       // logging: process.env.NODE_ENV !== 'production',
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
     }),
-    BacklogModule,],
+    BacklogModule,
+    ProjectModule,
+    ClientsModule,
+    UsersModule,
+    PermissionsModule,
+    RolesModule,
+    AuthModule,
+    SeedModule,],
   controllers: [AppController],
   providers: [AppService],
 })

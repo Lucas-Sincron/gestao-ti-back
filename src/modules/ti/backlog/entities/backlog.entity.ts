@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { BacklogItem } from './backlog-item.entity';
-import { SincronBaseEntity } from './Sincron-Base.Entity';
+import { SincronBaseEntity } from 'src/entities/Sincron-Base.Entity';
 import { Sprint } from './sprint.entity';
 
 @Entity({ name: 'backlogs' })

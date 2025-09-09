@@ -1,7 +1,7 @@
 import { Entity, Column, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
 import { Backlog } from './backlog.entity';
 import { Sprint } from './sprint.entity';
-import { SincronBaseEntity } from './Sincron-Base.Entity';
+import { SincronBaseEntity } from 'src/entities/Sincron-Base.Entity';
 import { ItemStep } from './item-step.entity';
 
 export type ItemType = 'KANBAN_ITEM' | 'STORY' | 'TASK';

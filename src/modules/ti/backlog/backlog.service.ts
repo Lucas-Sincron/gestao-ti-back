@@ -1,10 +1,7 @@
 import { Injectable, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Connection } from 'typeorm';
-import { Backlog } from '../../../entities/backlog.entity';
-import { BacklogItem } from '../../../entities/backlog-item.entity';
-import { Sprint } from '../../../entities/sprint.entity';
-import { ItemStep } from '../../../entities/item-step.entity';
+
 import { CreateBacklogDto } from './dto/create-backlog.dto';
 import { CreateItemDto, ITEM_TYPES } from './dto/create-item.dto';
 import { UpdateItemDto, SPRINT_STATUSES, KANBAN_STATUSES } from './dto/update-item.dto';
@@ -12,6 +9,10 @@ import { CreateSprintDto } from './dto/create-sprint.dto';
 import { CreateStepDto, ITEM_STEP_TYPES } from './dto/create-step.dto';
 import { UpdateStepDto } from './dto/update-step.dto';
 import { BacklogGateway } from './backlog.gateway';
+import { Backlog } from './entities/backlog.entity';
+import { BacklogItem } from './entities/backlog-item.entity';
+import { Sprint } from './entities/sprint.entity';
+import { ItemStep } from './entities/item-step.entity';
 
 @Injectable()
 export class BacklogService {

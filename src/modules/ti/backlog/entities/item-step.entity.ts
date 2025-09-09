@@ -8,13 +8,13 @@ import {
     JoinColumn,
 } from 'typeorm';
 import { BacklogItem } from './backlog-item.entity';
+import { SincronBaseEntity } from 'src/entities/Sincron-Base.Entity';
 
 export type ItemStepType = 'CONTACT' | 'NOTES' | 'TIMEWORKED' | 'LINKS' | 'AGEND';
 
 @Entity({ name: 'item_steps' })
-export class ItemStep {
-    @PrimaryGeneratedColumn()
-    id: number;
+export class ItemStep extends SincronBaseEntity {
+
 
     @ManyToOne(() => BacklogItem, item => (item as any).steps, { onDelete: 'CASCADE' })
     @JoinColumn({ name: 'item_id' })
@@ -56,9 +56,4 @@ export class ItemStep {
     @Column({ name: 'agenda_at', type: 'datetime', nullable: true })
     agendaAt?: Date | null;
 
-    @CreateDateColumn({ name: 'created_at' })
-    createdAt: Date;
-
-    @UpdateDateColumn({ name: 'updated_at' })
-    updatedAt: Date;
 }
